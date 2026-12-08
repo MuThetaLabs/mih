@@ -1,0 +1,4 @@
+[PASS] vendor/formal-verify-r1/lean/TqtDecodeSpec.lean: 11 theorem statements, 14 defs identical; no sorry/admit/axiom
+[PASS] lean/TqtFusedGemvSpec.lean: 13 theorem statements, 11 defs identical; no sorry/admit/axiom
+STATEMENTS_OK
+exit=0

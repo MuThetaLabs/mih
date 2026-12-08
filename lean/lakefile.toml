@@ -1,0 +1,22 @@
+# Lean 4.36.0 + Mathlib v4.36.0 build of the TQT specifications.  r2 layout: the three libraries live in this folder.
+# (The kernel check in VERIFICATION.md ran on the original layout, where TqtDecodeSpec.lean sat in its own source folder;
+#  the code of every .lean file is unchanged - see VERIFICATION.md and scripts/lean_code_hash.py.)
+name = "tqt"
+defaultTargets = ["TqtDecodeSpec", "TqtFusedGemvSpec", "TqtAxioms"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TqtDecodeSpec"
+srcDir = "."
+
+[[lean_lib]]
+name = "TqtFusedGemvSpec"
+srcDir = "."
+
+[[lean_lib]]
+name = "TqtAxioms"
+srcDir = "."

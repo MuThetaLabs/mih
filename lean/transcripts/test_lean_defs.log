@@ -1,0 +1,8 @@
+[PASS] L1 decoderButterfly = stage 6 * ... * stage 0 == sylvester (all 16,384 entries)
+[PASS] L2 sylvester_transpose, sylvester_mul_self (H H = 128 I); signs == the decoder's S1 (sign_neg)
+[PASS] L3 decoder_duality exact on 25 random rational cases (0 mismatches); c * D * H (stage-built) == the reference spec decoder up to its FP32 rounding
+[PASS] L4 clamp1_finite, clamp1_id_of_finite, clamp1_bound on all 65,536 patterns (max |s| = 65504.0 = 65504)
+[PASS] L5 decode_partial_sums_lt (128 * 3.96484375 * 65504 = 33,243,280 < 2^25); decode_entry_abs_le on 2,000 vectors (max ratio 0.285 <= 1)
+[PASS] L6 fmaChain_error holds on 2,000 random FMA chains (n <= 64) with exact binary32 RN rounding
+[PASS] L7 sorry audit: TqtDecodeSpec.lean: 42 theorems, 0 sorry, 42 with a written (unchecked) proof, 0 via native_decide; planned: 0/0; TqtFusedGemvSpec.lean: 23 theorems, 0 sorry, 23 with a written (unchecked) proof, 0 via native_decide; planned: 0/0
+exit=0

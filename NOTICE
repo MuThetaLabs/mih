@@ -1,0 +1,35 @@
+TQT - Table-Free Trellis Quantization (TQT-c2 weights, TQT-KV caches)
+Copyright 2026 Landauer Lab
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product builds on the following prior art.  The ideas listed here are theirs; see LICENSE-NOTICE.md and
+README.md ("Prior art" and "What is new here") for exactly what this repository adds.
+
+1. SealKV - Lijie Yang, Tri Dao, Ravi Netravali, Rajarshi Saha, Muhammed Fatih Balin (December 2026, arXiv:2612.02036).
+   Online trellis-coded KV-cache compression, open-block sealing and CPTC.  TQT-KV's 64-token open-block sealing
+   ("SealKV-style sealing") follows this work.
+
+2. tqLLM - David Y. Tan and contributors (Apache License 2.0, https://github.com/turbo-tan/tqllm, commit 559f40f), and
+   TQV-12 / TQT formats - Scoobylolo.
+   The 4-bit TQT layout and the c2 hash-mixing constants.
+
+3. QTIP - Albert Tseng, Qingyao Sun, David Hou, Christopher De Sa (NeurIPS 2024).
+   Computed-codebook trellis quantization (3INST / 1MAD).
+
+4. StreamingLLM - Guangxuan Xiao et al. (2023; ICLR 2024; arXiv:2309.17453).
+   Attention-sink tokens: TQT-KV keeps cells 0..63 in FP16.
+
+5. TensorLean - Wei Qiang, Hao Yang, Lin Rong, Chen Gu (arXiv:2612.05654; Apache License 2.0).
+   Lean 4 PTX opcode model.
+
+6. Ecosystems:
+   - Strata (MIT License, Copyright (c) 2026 Niko1221 and the Strata contributors).  include/kv_tqt.hpp and
+     csrc/kv_tqt_seal_r2.cu were extracted from TQT-KV kernels written for a fork of Strata; the MIT notice is
+     reproduced in LICENSE-NOTICE.md.
+   - llama.cpp / ggml (MIT License, https://github.com/ggml-org/llama.cpp).
+   - BasinKV (https://github.com/zellige-ai/basinkv).
+   - vLLM (PagedAttention).
+
+No upstream source file of tqLLM, TQV-12, QTIP, SealKV, StreamingLLM, TensorLean, llama.cpp, BasinKV or vLLM is
+included in this repository.

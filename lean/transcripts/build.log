@@ -1,0 +1,53 @@
+Sat Dec  5 06:25:01 PM UTC 2026
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+⚠ [6370/6378] Built TqtFusedGemvSpec (236s)
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Data.Matrix.Diagonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean:44:0: automatically included section variable(s) unused in theorem `TqtFusedGemvSpec.dot_mulVec_eq_dot_transpose_mulVec`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/TqtFusedGemvSpec.lean:234:31: Variable name `hh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6371/6378] Ran TqtFusedGemvSpec:irArts
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Data.Matrix.Diagonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: lean/TqtFusedGemvSpec.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6373/6378] Built TqtDecodeSpec (588s)
+ℹ [6376/6378] Built TqtAxioms (886ms)
+info: TqtAxioms.lean:6:0: 'TqtDecodeSpec.window_lt' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:7:0: 'TqtDecodeSpec.c2_low18' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:8:0: 'TqtDecodeSpec.half_exponent_lo' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:9:0: 'TqtDecodeSpec.half_exponent_hi' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:10:0: 'TqtDecodeSpec.pair_finite' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:11:0: 'TqtDecodeSpec.pair_bounds' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:12:0: 'TqtDecodeSpec.pair_multiple_2m13' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:13:0: 'TqtDecodeSpec.scale_finite_count' does not depend on any axioms
+info: TqtAxioms.lean:14:0: 'TqtDecodeSpec.scale_nan_count' does not depend on any axioms
+info: TqtAxioms.lean:15:0: 'TqtDecodeSpec.scale_product_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:16:0: 'TqtDecodeSpec.butterfly_exact_margin' does not depend on any axioms
+info: TqtAxioms.lean:18:0: 'TqtFusedGemvSpec.dot_mulVec_eq_dot_transpose_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:19:0: 'TqtFusedGemvSpec.fused_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:20:0: 'TqtFusedGemvSpec.fused_duality_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:21:0: 'TqtFusedGemvSpec.decoderButterfly_eq_sylvester' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:22:0: 'TqtFusedGemvSpec.sylvester_transpose' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:23:0: 'TqtFusedGemvSpec.sylvester_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:24:0: 'TqtFusedGemvSpec.decoder_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:25:0: 'TqtFusedGemvSpec.clamp1_finite' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:26:0: 'TqtFusedGemvSpec.clamp1_bound' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:27:0: 'TqtFusedGemvSpec.clamp1_id_of_finite' depends on axioms: [propext, Quot.sound]
+info: TqtAxioms.lean:28:0: 'TqtFusedGemvSpec.decode_partial_sums_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:29:0: 'TqtFusedGemvSpec.decode_entry_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TqtAxioms.lean:30:0: 'TqtFusedGemvSpec.fmaChain_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6378 jobs).
+589.77 s 26471156 KB

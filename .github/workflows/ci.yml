@@ -1,0 +1,35 @@
+name: CPU Tests and Repo Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cpu-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU test dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+
+      - name: Run offline CPU tests
+        env:
+          TQT_FORBID_GPU: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -B -m pytest -p no:cacheprovider -v tests/
+
+      - name: Run hygiene, Lean hash, and manifest audits
+        run: |
+          python -B scripts/naming_audit.py
+          python -B scripts/lean_code_hash.py --check
+          python -B scripts/verify_manifest.py
