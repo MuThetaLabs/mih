@@ -21,11 +21,11 @@ SKIP_DIRS = {".git", "build", "__pycache__", ".pytest_cache"}
 
 def files() -> list[str]:
     out = []
-    for p in sorted(ROOT.rglob("*")):
+    for p in ROOT.rglob("*"):
         rel = p.relative_to(ROOT)
         if p.is_file() and not (set(rel.parts) & SKIP_DIRS) and rel.as_posix() != "MANIFEST.json":
             out.append(rel.as_posix())
-    return out
+    return sorted(out)
 
 
 def sha256(p: Path) -> str:
@@ -38,7 +38,7 @@ def sha256(p: Path) -> str:
 
 def build() -> dict:
     entries = {rel: {"sha256": sha256(ROOT / rel), "bytes": (ROOT / rel).stat().st_size} for rel in files()}
-    agg = hashlib.sha256("".join(f"{e['sha256']}  {rel}\n" for rel, e in entries.items()).encode()).hexdigest()
+    agg = hashlib.sha256("".join(f"{e['sha256']}  {rel}\n" for rel, e in sorted(entries.items())).encode()).hexdigest()
     return {"schema": "tqt-oss-manifest/1", "file_count": len(entries), "aggregate_sha256": agg, "files": entries}
 
 

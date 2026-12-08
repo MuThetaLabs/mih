@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "2e2e7c4486c0705bc03caa74ad45444730d1cc0d25c664146f00989f6ef0625e",
+ "aggregate_sha256": "9fb1b1762c5df4aaac0e112f710a5be440cd5965ca62eb1b826c8f7cce426014",
  "file_count": 70,
  "files": {
   ".github/workflows/ci.yml": {
@@ -251,8 +251,8 @@
    "sha256": "98d26906d42a14f5392ae2c768d294d80665a29867796478c047b267e8c00fee"
   },
   "scripts/verify_manifest.py": {
-   "bytes": 2922,
-   "sha256": "c0ac35d269d7ffc45b03199efcc52d6be5d838995d834a5729f2aba6186ee22b"
+   "bytes": 2930,
+   "sha256": "57670e9197fb399a466f2dff639f0f800835d1497b08daf3ca231b5d9a919ef5"
   },
   "tests/cuda/kv_tqt_test.cu": {
    "bytes": 16401,
