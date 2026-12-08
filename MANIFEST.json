@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "d4cac6fefc014ed7aa2751fc4858e49069c43ab7f5d3f323be193bf5f251acac",
+ "aggregate_sha256": "b04b0d68530c9efc74d737e4e0825a7f0a00964516ba40f4f4877615b0ddd71f",
  "file_count": 70,
  "files": {
   ".github/workflows/ci.yml": {
@@ -39,8 +39,8 @@
    "sha256": "71596c455622abc420e32ac0a9883d8879180b7e18a0d9c9ada32da7ea2053ae"
   },
   "README.md": {
-   "bytes": 15665,
-   "sha256": "24ae0d16345dddafcba3c52077321cffac6a3c496dd2df0f17ebc608970e4a01"
+   "bytes": 15653,
+   "sha256": "1cbefe53350ad421b73970811733491c70ba61f2fd3c35972bcb8d6b227ed29d"
   },
   "RELEASE-CHECKS.md": {
    "bytes": 2122,
