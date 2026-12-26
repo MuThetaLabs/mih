@@ -1,7 +1,23 @@
-# Security Policy
+# Security Policy (`MuThetaLabs/mih`)
+
+## Supported Versions
+
+| Version | Supported |
+| --- | :---: |
+| `0.2.x` | Yes |
+| `< 0.2.0` | No |
 
 ## Reporting a Vulnerability
 
-If you discover a memory-safety issue in the CUDA/Metal kernels, a build-system vulnerability, or an unintended disclosure in this repository, please report it privately using **GitHub Private Vulnerability Reporting** (`Security` -> `Advisories` -> `Report a vulnerability` on this repository).
+Please **do not** report security vulnerabilities through public GitHub issues or pull requests.
 
-Do not open a public issue for unpatched security vulnerabilities. We will acknowledge receipt and coordinate a fix before public disclosure.
+Use one of the following private channels:
+1. **GitHub Security Advisories (preferred):** Open a private report on `MuThetaLabs/mih` via **Security -> Advisories -> Report a vulnerability**.
+2. **Direct maintainer contact:** Email `mtenorio@mutheta.dev` with subject `[SECURITY] MuThetaLabs/mih: <short summary>`.
+
+Include the affected component (pack parser, codec kernel, or verifier), minimal reproduction steps, and version details. We acknowledge reports within 72 hours and triage within 7 calendar days.
+
+## Security Design Notes
+
+- Treat third-party `.mih` pack headers and metadata as untrusted input; validate bounds before allocation or decoding.
+- `Mih` includes zero telemetry, analytics, or auto-updater network calls.

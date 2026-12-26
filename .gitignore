@@ -1,7 +1,45 @@
-build/
-__pycache__/
-.pytest_cache/
-*.so
+# Model weights, packs, checkpoints, and binary caches
+*.gguf
+*.safetensors
+*.mih
+*.vxdf
+*.hctx
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Compiled binaries and GPU artifacts
+*.exe
 *.dll
-*.obj
+*.so
+*.dylib
+*.cubin
+*.ptx
 *.o
+*.obj
+*.lib
+*.a
+build/
+dist/
+
+# Python, test, and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Logs, temporary runs, and secrets
+*.log
+*.tmp
+.env
+.env.*
+rclone.conf
+*.pem
+*.key
+credentials.json
+token.json

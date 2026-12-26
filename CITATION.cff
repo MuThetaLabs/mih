@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use Mih / TQT in your research or software, please cite it using the metadata below."
+type: software
+title: "Mih: Zero-LUT Trellis Quantization Codec with Mechanized Lean 4 Verification"
+version: "0.2.0"
+date-released: "2026-12-13"
+license: "Apache-2.0"
+repository-code: "https://github.com/MuThetaLabs/mih"
+url: "https://github.com/MuThetaLabs/mih"
+doi: "10.5281/zenodo.25071077"
+authors:
+  - family-names: "Tenorio-Esparza"
+    given-names: "Marco P."
+    affiliation: "MuTheta Lab"
+    email: "mtenorio@mutheta.dev"
+keywords:
+  - "trellis quantization"
+  - "zero-LUT kernels"
+  - "Mixture-of-Experts"
+  - "Lean 4 formal verification"
+  - "KV cache compression"
+preferred-citation:
+  type: article
+  title: "MIH1 and TQT: Zero-LUT Trellis Quantization with Mechanized Lean 4 Verification Across 35B to 1.1T MoE Models"
+  authors:
+    - family-names: "Tenorio-Esparza"
+      given-names: "Marco P."
+      affiliation: "MuTheta Lab"
+  year: 2026
+  doi: "10.5281/zenodo.25071077"
+  url: "https://doi.org/10.5281/zenodo.25071077"

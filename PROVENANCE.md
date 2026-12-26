@@ -1,20 +1,33 @@
-# Provenance of this release candidate (r3)
+# Provenance & Clean-Room Lineage (`MuThetaLabs/mih`)
 
-This tree was assembled on 2026-12-07 from verified source artifacts. Prior staging trees (`r1`, `r2`) were left untouched. No model weights, caches, or checkpoints are included or hashed. All hashes in `MANIFEST.json` are SHA-256 of repository source and documentation files.
+This document records the origin, formal verification boundaries, and third-party attributions for **`MuThetaLabs/mih`** (`Mih / tqt` zero-LUT codec, CUDA/Metal kernels, 4-vendor `LOP3.LUT` compiler SDK, and mechanized Lean `4.36.0` proof suites).
 
-## Sources
+## 1. Original Contributions in Mih
 
-| Repository files | Origin | Notes |
-|---|---|---|
-| `include/kv_tqt.hpp`, `csrc/kv_tqt_seal_r2.cu` | Standalone extraction of TQT-KV sealing/packing kernels (`tqt` namespace) | Independent `tqt::TqtKvShapes` types; MIT notice for Strata-derived scaffold included in `LICENSE-NOTICE.md` |
-| `csrc/tqt_kv_dual_attn_r3.cu`, `csrc/gqa_splitk_common.cuh`, `csrc/fp16_gqa_flash_baseline.cu`, `tests/gpu/*` | r3 fused TQT-KV attention kernel and standalone parity/bench harness | Parity verified 24/24 on NVIDIA L4 (`K1`) and RTX 3090 (`K2`) |
-| `lean/*.lean`, `lean/lean-toolchain`, `lean/lake-manifest.json`, `lean/transcripts/`, `tests/test_lean_defs.py`, `scripts/check_lean_statements.py` | Kernel-checked Lean 4.36.0 + Mathlib proof build | Code hashes match `lean/VERIFICATION.md` verbatim (`LEAN_CODE_IDENTICAL`); 0 `sorry`, 0 custom axioms |
-| `metal/*.metal`, `metal/*.mm`, `metal/verify_*.py` | Apple M4 Metal kernels and standalone runners | Byte-identical `.metal` / `.mm` sources from receipts `M1` and `M2` |
-| `include/` (TQT-c2 headers), `csrc/` (TQT-c2 kernels, `tqt_kv_dual_attn.cu`), `python/tqt/*`, `tests/test_tqt_*.py`, `tests/cuda/kv_tqt_test.cu` | Written for this project (`Landauer Lab`) | Bit-exact CPU/CUDA TQT-c2 codecs, 4-tier SSD endurance controller, and CPU/CUDA test suites |
-| `scripts/naming_audit.py`, `scripts/lean_code_hash.py`, `scripts/verify_manifest.py`, `.github/workflows/ci.yml`, `CONTRIBUTING.md`, `SECURITY.md` | Public repository hygiene, verification, and CI | Private release-gate regex auditors are run externally outside the public repository |
+- **Zero-LUT `TQT-c2` (`MIH1`) Progressive Container & `Q4_128` Dual-Codec Packing:** Register-only ALU trellis decoding (`0` lookup tables), finite-scale clamping, BF16 spine/vision preservation, and full `40/40`-layer (`15,360`-expert) `DeepSeek-V4.1-Flash (748B)` dual-codec packing (`442.45 GiB`, `0` non-finite scales).
+- **Mechanized Lean `4.36.0` Verification (`214` Theorems Across Papers 1 & 9):** `24` core codec theorems (`65` lemmas) plus `190` proof-carrying `LOP3.LUT` silicon theorems (`112` positive proofs and `78` inversion-rejected counterexamples, `0 sorry`, standard axioms only, `100%` `leanchecker` replayed).
+- **Four-Vendor Proof-Carrying `LOP3.LUT` Compiler SDK:** Single verified compiler lowering Boolean truth tables to zero-spill NVIDIA CUDA PTX (`19` `LOP3.LUT` SASS across `sm_75`/`sm_80`/`sm_86`/`sm_89`), Apple Metal MSL (`metal::bitselect`), ARM64 NEON (`vbslq_u32`), and synthesizable FPGA Verilog `LUT3`/`LUT6` (`256/256` exact, `12/12` CPU tests).
+- **Zero-LUT Multi-Shell `E8` Lattice & KV Codec Kernels:** Analytical Gosset `E8` nearest-point decoding, deferred-commit `SealKV B=64` SMEM Viterbi (`41.0 KiB`), fused `K5/V3 + folded WHT`, `DEFECT KV`, signed-scale trellis floor, and `64 KiB` Virtual `PTE-Tuning`.
 
-## Release hygiene confirmed for r3
+## 2. Upstream Attributions & License Compatibility
 
-- **Copyright & license:** `Apache-2.0`, `Copyright 2026 Landauer Lab` (confirmed in `LICENSE`, `NOTICE`, and `LICENSE-NOTICE.md`).
-- **Receipts:** `README.md` includes verified receipts through 2026-12-07 (`V1`–`V3`, `L1`–`L3`, `K1`–`K2`, `M1`–`M5`) with explicit separation between active concurrent VRAM capacity and warm RAM-parked hot-swap capacity, plus honest `DROP` / falsification entries (`rebalance.py` on real 40-layer weights).
-- **External privacy & authorship audit:** Verified externally against the entire `r3` tree (0 secrets, 0 private host/project identifiers, 0 weight binaries, 0 unverified attributions).
+`MuThetaLabs/mih` is released under the **Apache License 2.0** (`LICENSE`), compatible with all credited upstream MIT, BSD, and Apache-2.0 foundations:
+
+| Upstream Project | License | Role in Mih Lineage |
+| :--- | :--- | :--- |
+| `FITQ 2.0` (`Morrowmake`) | Apache-2.0 | Weight quantization, Hadamard rotation, and two-sided Kronecker LDLQ baseline & comparison reference |
+| `DFlash2` | Open weights / Research | External drafter weights evaluated alongside Haro Engine speculative verification kernels |
+| `Strata` (`Niko1221` & contributors) | MIT | Historical CUDA scaffold from which standalone `tqt` TQT-KV sealing kernels were extracted; MIT credit retained in `NOTICE` |
+| `llama.cpp` / `ggml` | MIT | Metal kernel benchmarking and quantization format ecosystem reference |
+| `vLLM` | Apache-2.0 | PagedAttention KV block layout reference (Kwon et al., SOSP 2023) |
+| `FlashAttention` | BSD-3-Clause / Research | IO-aware exact attention tiling and online softmax formulation (Dao et al., 2022/2024) |
+| `Barnes-Hut` | Research | Hierarchical O(log N) spatial summarization (Barnes & Hut, Nature 1986) |
+| `Lean 4` & `TensorLean` | Apache-2.0 | Lean `4.36.0` kernel checker (Moura & Ullrich, 2021) and PTX opcode modeling (`arXiv:2612.05654`) |
+| `SealKV`, `tqLLM`, `QTIP`, `StreamingLLM` | Apache-2.0 / Research | Open-block trellis sealing (`arXiv:2612.02036`), 4-bit TQT layout/hash constants, computed-codebook trellis quantization, and FP16 attention sinks |
+| `Qwen3` / `Qwen4` & `DeepSeek` | Apache-2.0 / MIT | Open-weight sparse MoE and MLA model families evaluated and packed |
+
+## 3. Clean-Room Release Hygiene
+
+- **No bundled weights or private assets:** Zero model weights, checkpoints, caches, credentials, customer names, local paths, or private network addresses ship inside `MuThetaLabs/mih`.
+- **Frozen live baseline preserved:** The already-pushed `v0.2.0` release checkout stays untouched until Marco reviews and pushes the next release manually (`Human-Only Publish`).
+- **Naming boundary:** All new headers, kernels, CLI flags, and docs use `mih` / `tqt` / `haro` namespaces; upstream credits remain isolated in `NOTICE`, `PROVENANCE.md`, and README acknowledgments.

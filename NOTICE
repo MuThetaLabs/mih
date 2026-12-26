@@ -1,35 +1,62 @@
-TQT - Table-Free Trellis Quantization (TQT-c2 weights, TQT-KV caches)
-Copyright 2026 Landauer Lab
+Mih (tqt) - Zero-LUT Trellis & Lattice Quantization and Proof-Carrying LOP3.LUT Silicon SDK
+Copyright 2026 MuTheta Lab
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This product builds on the following prior art.  The ideas listed here are theirs; see LICENSE-NOTICE.md and
-README.md ("Prior art" and "What is new here") for exactly what this repository adds.
+This product builds on the following prior art and open ecosystems. The ideas and upstream
+projects listed below belong to their respective authors; see PROVENANCE.md and README.md for
+exactly what this repository adds.
 
-1. SealKV - Lijie Yang, Tri Dao, Ravi Netravali, Rajarshi Saha, Muhammed Fatih Balin (December 2026, arXiv:2612.02036).
-   Online trellis-coded KV-cache compression, open-block sealing and CPTC.  TQT-KV's 64-token open-block sealing
-   ("SealKV-style sealing") follows this work.
+1. SealKV - Lijie Yang, Tri Dao, Ravi Netravali, Rajarshi Saha, Muhammed Fatih Balin
+   (December 2026, arXiv:2612.02036).
+   Online 64-token open-block trellis KV-cache compression and CPTC sealing.
 
-2. tqLLM - David Y. Tan and contributors (Apache License 2.0, https://github.com/turbo-tan/tqllm, commit 559f40f), and
-   TQV-12 / TQT formats - Scoobylolo.
-   The 4-bit TQT layout and the c2 hash-mixing constants.
+2. tqLLM - David Y. Tan and contributors (Apache License 2.0,
+   https://github.com/turbo-tan/tqllm), and TQV-12 / TQT formats - Scoobylolo.
+   4-bit TQT layout and c2 hash-mixing constants.
 
 3. QTIP - Albert Tseng, Qingyao Sun, David Hou, Christopher De Sa (NeurIPS 2024).
    Computed-codebook trellis quantization (3INST / 1MAD).
 
-4. StreamingLLM - Guangxuan Xiao et al. (2023; ICLR 2024; arXiv:2309.17453).
-   Attention-sink tokens: TQT-KV keeps cells 0..63 in FP16.
+4. StreamingLLM - Guangxuan Xiao et al. (ICLR 2024, arXiv:2309.17453).
+   Attention-sink FP16 token retention for initial KV cells.
 
-5. TensorLean - Wei Qiang, Hao Yang, Lin Rong, Chen Gu (arXiv:2612.05654; Apache License 2.0).
-   Lean 4 PTX opcode model.
+5. FlashAttention - Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Re
+   (NeurIPS 2022) and FlashAttention-2 (ICLR 2024).
+   IO-aware exact attention tiling and online softmax formulation.
 
-6. Ecosystems:
-   - Strata (MIT License, Copyright (c) 2026 Niko1221 and the Strata contributors).  include/kv_tqt.hpp and
-     csrc/kv_tqt_seal_r2.cu were extracted from TQT-KV kernels written for a fork of Strata; the MIT notice is
-     reproduced in LICENSE-NOTICE.md.
-   - llama.cpp / ggml (MIT License, https://github.com/ggml-org/llama.cpp).
-   - BasinKV (https://github.com/zellige-ai/basinkv).
-   - vLLM (PagedAttention).
+6. Barnes-Hut hierarchical spatial tree - Josh Barnes and Piet Hut (Nature, 1986).
+   O(log N) hierarchical bounding-sphere summarization motivating Splat-Tree and two-level
+   binary KV page scoring.
 
-No upstream source file of tqLLM, TQV-12, QTIP, SealKV, StreamingLLM, TensorLean, llama.cpp, BasinKV or vLLM is
-included in this repository.
+7. Lean 4 - Leonardo de Moura and Sebastian Ullrich (Apache License 2.0, CADE 2021),
+   Proof-Carrying Code - George C. Necula (POPL 1997), and TensorLean - Wei Qiang et al.
+   (arXiv:2612.05654, Apache License 2.0).
+   Formal Lean 4 verification and verified instruction-level lowering foundations.
+
+8. Conway & Sloane E8 Lattice Decoding - J. H. Conway and N. J. A. Sloane (IEEE Trans.
+   Information Theory, 1982). Fast nearest-point Gosset lattice decoding.
+
+9. Keccak / SHA-3 - Guido Bertoni, Joan Daemen, Michael Peeters, Gilles Van Assche
+   (EUROCRYPT 2013). Nonlinear Chi step implemented via in-register LOP3.LUT 0xD2.
+
+10. FITQ 2.0 (Apache License 2.0, Morrowmake).
+    Weight quantization, Hadamard rotation, and two-sided Kronecker LDLQ reference design
+    credited in PROVENANCE.md and NOTICE.
+
+11. DFlash2 (open drafter weights and speculative drafting method).
+    Evaluated as the external drafter paired with Haro Engine speculative verification kernels.
+
+12. Ecosystems and upstream serving runtimes:
+    - Strata (MIT License, Copyright (c) 2026 Niko1221 and the Strata contributors) -
+      historical CUDA TQT-KV scaffold heritage credited in PROVENANCE.md.
+    - llama.cpp and ggml (MIT License, https://github.com/ggml-org/llama.cpp).
+    - vLLM (Apache License 2.0, Kwon et al., SOSP 2023, PagedAttention).
+    - BasinKV (https://github.com/zellige-ai/basinkv).
+
+13. Evaluated open-weight model families:
+    - Qwen3 and Qwen4 model families (Alibaba Qwen Team, Apache License 2.0).
+    - DeepSeek model family (DeepSeek-AI, sparse MoE and Multi-Head Latent Attention).
+
+No upstream source file of FITQ 2.0, DFlash2, tqLLM, TQV-12, QTIP, SealKV, StreamingLLM,
+FlashAttention, TensorLean, llama.cpp, BasinKV, or vLLM is redistributed inside MuThetaLabs/mih.

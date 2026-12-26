@@ -1,25 +1,17 @@
-# Contributing to TQT
+# Contributing to Mih (`MuThetaLabs/mih`)
 
-Contributions, hardware parity reports, and bug fixes are welcome under the repository's `Apache-2.0` license.
+Thank you for contributing to **Mih** (Apache-2.0). This guide covers our codec verification gates, Lean 4 proof requirements, and pull-request checklist.
 
-## Before opening a pull request
+## 1. Codec and Proof Verification Gates
 
-1. Run the offline CPU test suite (no GPU required):
-   ```bash
-   TQT_FORBID_GPU=1 OMP_NUM_THREADS=1 python -B -m pytest -p no:cacheprovider -v tests/
-   ```
-2. Run repository hygiene and Lean code-hash verification:
-   ```bash
-   python -B scripts/naming_audit.py
-   python -B scripts/lean_code_hash.py --check
-   python -B scripts/verify_manifest.py
-   ```
-3. If your PR changes tracked files, refresh `MANIFEST.json`:
-   ```bash
-   python -B scripts/verify_manifest.py --write
-   ```
-4. Never commit model weights, checkpoints, `.gguf` / `.safetensors` files, private credentials, or `__pycache__` directories.
+1. **Zero-LUT invariant:** Any change to `TQT` / `MIH1` weight or KV unpackers must preserve register-only ALU decoding (zero shared-memory lookup tables) and finite IEEE-754 scale bounds.
+2. **Lean 4 proof check:** Any modification to verified decode or fused-GEMV specifications must pass `lake build` in Lean `4.36.0` with `0 sorry` and standard axioms only.
+3. **Bit-exact reconstruction:** Confirm `0` reconstruction mismatches against the reference encoder/decoder across all boundary values.
+4. **Public benchmarks only:** Quality claims in PRs or docs must cite standardized third-party public benchmarks (with matching same-protocol reference runs when reporting `%` retention) and keep `max_tokens=131,072` for agentic/long-context checks.
 
-## Reporting benchmark or parity results
+## 2. Pull Request Checklist
 
-Include exact GPU/SoC model, power limit (if capped), CUDA/Metal toolchain version, model identifier, and whether measurements reflect active VRAM batching or warm RAM-parked hot-swap.
+- [ ] Unit tests and pack verifier pass cleanly.
+- [ ] Lean 4 proofs build with `0 sorry` (if spec or kernel math changed).
+- [ ] `Native Vision (BF16)` (`visual.*`) untouched-precision invariant preserved.
+- [ ] Contributions are licensed under **Apache-2.0**.
