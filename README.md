@@ -20,6 +20,54 @@
 
 ---
 
+<!-- v1.1.0-highlights:begin -->
+## What's New in v1.1.0
+
+- **Damped-TAP Spin-Glass Cavity Quantization (`full40`, `+0 B`):** Refining all `40/40` MoE layers of `Qwen4-35B-A3B` (`MIH1 kv=6`) at the exact same **`12,582,915,072 B` (`11.72 GiB`)** container size produces a 5-step monotonic KL drop on `QuantMark fast70` (`72,743` tokens, `10` domains, same `BF16` teacher):
+  - Step 2 `0.09162` -> Step 3 `0.08849` -> Step 4 `0.08603` -> Step 5 `0.08509` -> **Damped-TAP `0.08355`**
+  - **`-1.82%` KL vs Step 5** and **`-8.81%` cumulative vs Step 2** at **`+0 B` overhead**
+  - **`91.985%` `fast70` fidelity** (`+0.142` points vs Step 5 `91.843%`), **`89.03%` argmax rate**, **`2,135,334` TAP row wins**, `0` NaN/Inf, `slot0_max_abs_err=0.0`, `0` VRAM leak.
+  - *Scope note:* Stage-1 complete. Full Stage-2 public benchmark evaluation and native `BF16` vision verification for the Damped-TAP pack remain pending.
+- **Dense `3.00 bpw` Zero-LUT Trellis vs Scalar `Q3_K` (`Qwen2.5-Coder-7B`):** On a dense 7B coder model, `3.00 bpw` zero-LUT trellis + LDLQ cuts WikiText KL **`-52.95%`** versus scalar `Q3_K` (`3.44 bpw`) with **`0` SASS spills** in a smaller footprint.
+  - *Scope note:* Raw smoke receipt logs `vram_leak_bytes=8519680` (not claimed as zero-leak), and full coding evaluation remains pending.
+- **Codec-Independent `9B -> 4B` `BF16` LoRA Plugin (Colab L4 Stage-1 Screen):** A `85.0 MB` (`84,970,680 B`, `r=32`, `BF16`, `reload_max_abs_diff=0.0`, `0` NaN/Inf, `0` VRAM leak) adapter trained strictly on `BF16` base weights scores **`40/64 (62.50%, +4/-0 flips)`** on the Stage-1 `MATH-lighteval` + `MBPP` screen (`val KL 0.05781 [-10.7%]`, `93.8%` EOS), versus `36/64` stock `4B`, `37/64` norm-matched shuffled control (`7.15e-6`), and `36/64` `9B` teacher reference.
+  - *Scope note:* Keeping plugins in `BF16` prevents redoing merges when the quant codec updates. Vision and long-horizon quality gates remain pending.
+
+---
+
+## Updated 4-Tier `MIH1` Pack Matrix (`Qwen4-35B-A3B`)
+
+All tiers preserve native `BF16` vision encoders/projectors and are built for [`MuThetaLabs/haro`](https://github.com/MuThetaLabs/haro) with zero required environment variables. Do not cite speeds or public quality scores for unreleased tiers until their receipts land.
+
+| Tier | Codec & Recipe | Routed Overlay Size | Release Status | Verified Quality & Notes |
+| :--- | :--- | ---: | :--- | :--- |
+| **`Lite-8GB`** | `MIH1 kv=4`, Damped-TAP | `8,556,383,232 B` (`7.97 GiB`) | **OPEN [HF PR #3](https://huggingface.co/MuThetaLabs/Qwen4-35B-A3B-Mih42/discussions/3)** (`fast70` KL `0.2250`, `79.85%` fid, byte-verified on `refs/pr/3`) | Stage-2 silicon & vision evals pending |
+| **`Balanced-16GB`** | `MIH1 kv=5`, Damped-TAP | `10,569,649,152 B` (`9.84 GiB`) | **OPEN [HF PR #2](https://huggingface.co/MuThetaLabs/Qwen4-35B-A3B-Mih42/discussions/2)** (`fast70` KL `0.1363`, `87.26%` fid, byte-verified) | Stage-2 silicon & vision evals pending |
+| **`Pro-24GB` (Step 5)** | `MIH1 kv=6`, Step 5 | `12,582,915,072 B` (`11.72 GiB`) | **Open in [HF PR #1](https://huggingface.co/MuThetaLabs/Qwen4-35B-A3B-Mih42/discussions/1)** | `QuantMark v1.0 = 93.51%` (`KL 0.06715`, vs `FITQ 2.0` `92.24%` @ `13.34 GiB`); `GPQA Diamond = 168/198 (84.85%)`; `AIME 2024+2025 = 52/60 (86.7%)` (`80 W` Laptop) & `53/60 (88.3%)` (`250 W` 3090); `MMMU val = 632/900 (70.2%)`; `OCRBench v1 = 872/1,000` |
+| **`Pro-24GB` (`v1.1` candidate)** | `MIH1 kv=6`, Damped-TAP | `12,582,915,072 B` (`11.72 GiB`, `+0 B`) | **Stage-2 eval pending** | `QuantMark fast70` `KL 0.08355` (`-1.82%` vs Step 5, `91.985%` fid); Stage-2 public eval and vision check pending |
+| **`Ultra-24GB`** | `MIH1 kv=8`, Damped-TAP | `16,609,446,912 B` (`15.47 GiB`) | **Packing on Blackwell (PR #4 next)** | Throughput and public quality evaluations pending |
+
+---
+
+## Credits (Apache-2.0) & Limits
+
+### Open Credits
+- **`FITQ 2.0` (`Apache-2.0`, Morrowmake):** Upstream quantization reference and prior-art baseline (`92.24%` QuantMark v1.0 at `13.34 GiB`).
+- **`DFlash2`:** Speculative drafter weights used across live serving measurements.
+- **`Haro Engine` (`Apache-2.0`, [`MuThetaLabs/haro`](https://github.com/MuThetaLabs/haro)):** CUDA/Metal runtime, Split-MoE offload, Splat-KV, and speculative-verification kernels.
+- **`Mih` (`Apache-2.0`, [`MuThetaLabs/mih`](https://github.com/MuThetaLabs/mih)):** Zero-LUT `MIH1` weight/KV quantization codec and verification package.
+
+### Limits & Disclosures
+- **Runtime compatibility:** `MIH1` packs run on `Haro Engine`, not stock `llama.cpp`.
+- **Stage-1 vs Stage-2 validation:** Damped-TAP `full40`, dense `3.00 bpw`, and `9B -> 4B` `BF16` LoRA numbers above are Stage-1 screens (not yet full Stage-2 public benchmark validations).
+- **Dense `3.00 bpw` receipt caveat:** The smoke run recorded `vram_leak_bytes=8519680`; zero-leak verification is deferred to the full evaluation run.
+- **Unfinished tiers:** `Lite-8GB` (`PR #3`) and `Balanced-16GB` (`PR #2`) are open HF PRs with Stage-2 silicon evals pending; `Ultra-24GB` (`kv=8`) is packing on Blackwell; no throughput or quality claims apply until published receipts pass audit.
+- **Vision preservation:** Native `BF16` vision encoder and projector weights remain untouched across every `MIH1` tier.
+- **License:** Apache License 2.0.
+<!-- v1.1.0-highlights:end -->
+
+---
+
 ## Latest `Mih` vs `FITQ 2.0` & Consumer-Hardware Highlights (`Qwen4-35B-A3B`)
 
 All results use `max_tokens = 131,072`, zero hidden environment variables, and open attribution to **`FITQ 2.0 (Apache-2.0, Morrowmake)`**, **`DFlash2`**, and **`Haro Engine`**.
